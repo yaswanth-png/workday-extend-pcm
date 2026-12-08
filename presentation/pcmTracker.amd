@@ -3,14 +3,25 @@
   "appProperties": [],
   "dataProviders": [
     {
+      "key": "app",
+      "value": "<% apiGatewayEndpoint + '/apps/' + site.applicationId + '/v1/' %>"
+    },
+    {
       "key": "pcm-orchestrate",
-      "value": "<% apiGatewayEndpoint + '/orchestrate/v1/apps/pcmIntegrationTracker_ypsnds/orchestrations/' %>"
+      "value": "<% apiGatewayEndpoint + '/orchestrate/v1/apps/' + site.applicationId + '/orchestrations/' %>"
     }
   ],
   "tasks": [
     {
-      "id": "pcmDashboard",
+      "id": "pcmUpload",
       "routingPattern": "/",
+      "page": {
+        "id": "pcmUpload"
+      }
+    },
+    {
+      "id": "pcmDashboard",
+      "routingPattern": "/dashboard",
       "page": {
         "id": "pcmDashboard"
       }

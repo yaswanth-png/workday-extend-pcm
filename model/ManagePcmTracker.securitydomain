@@ -1,0 +1,7 @@
+{
+  "id": 1,
+  "name": "ManagePcmTracker",
+  "label": "Manage: PCM Integration Tracker",
+  "enabledForPageSecurity": true,
+  "enabledForOrchestrationSecurity": true
+}

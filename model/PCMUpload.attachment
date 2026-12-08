@@ -1,0 +1,34 @@
+{
+  "id": 1,
+  "name": "PCMUpload",
+  "label": "PCM Upload",
+  "defaultSecurityDomains": ["ManagePcmTracker"],
+  "defaultCollection": {
+    "name": "pcmUploads",
+    "label": "All PCM Uploads"
+  },
+  "isFilePurgeable": true,
+  "fields": [
+    {
+      "id": 1,
+      "name": "uploadedBy",
+      "type": "SINGLE_INSTANCE",
+      "label": "Uploaded By",
+      "target": "WORKER",
+      "secureByTarget": true
+    },
+    {
+      "id": 2,
+      "name": "uploadedDate",
+      "type": "DATE",
+      "label": "Uploaded Date",
+      "precision": "DAY"
+    },
+    {
+      "id": 3,
+      "name": "processingStatus",
+      "type": "TEXT",
+      "label": "Processing Status"
+    }
+  ]
+}

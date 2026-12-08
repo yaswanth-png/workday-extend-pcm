@@ -1,0 +1,221 @@
+{
+  "id": 1,
+  "name": "PCMRow",
+  "label": "PCM Row",
+  "defaultSecurityDomains": [
+    "ManagePcmTracker"
+  ],
+  "defaultCollection": {
+    "name": "pcmRows",
+    "label": "All PCM Rows"
+  },
+  "fields": [
+    {
+      "id": 1,
+      "name": "rowNum",
+      "type": "TEXT",
+      "label": "Row Number"
+    },
+    {
+      "id": 2,
+      "name": "module",
+      "type": "TEXT",
+      "label": "Module"
+    },
+    {
+      "id": 3,
+      "name": "functionalArea",
+      "type": "TEXT",
+      "label": "Functional Area"
+    },
+    {
+      "id": 4,
+      "name": "integration",
+      "type": "TEXT",
+      "label": "Integration",
+      "useForDisplay": true
+    },
+    {
+      "id": 5,
+      "name": "isu",
+      "type": "TEXT",
+      "label": "ISU"
+    },
+    {
+      "id": 6,
+      "name": "vendor",
+      "type": "TEXT",
+      "label": "Vendor"
+    },
+    {
+      "id": 7,
+      "name": "integrationTemplate",
+      "type": "TEXT",
+      "label": "Integration Template"
+    },
+    {
+      "id": 8,
+      "name": "active",
+      "type": "BOOLEAN",
+      "label": "Active"
+    },
+    {
+      "id": 9,
+      "name": "inbound",
+      "type": "BOOLEAN",
+      "label": "Inbound"
+    },
+    {
+      "id": 10,
+      "name": "outbound",
+      "type": "BOOLEAN",
+      "label": "Outbound"
+    },
+    {
+      "id": 11,
+      "name": "transmissionMethod",
+      "type": "TEXT",
+      "label": "Transmission Method"
+    },
+    {
+      "id": 12,
+      "name": "apiType",
+      "type": "TEXT",
+      "label": "API External or Internal"
+    },
+    {
+      "id": 13,
+      "name": "apiAuth",
+      "type": "TEXT",
+      "label": "API Authentication"
+    },
+    {
+      "id": 14,
+      "name": "sftpType",
+      "type": "TEXT",
+      "label": "SFTP External or Internal"
+    },
+    {
+      "id": 15,
+      "name": "pcmImpact",
+      "type": "TEXT",
+      "label": "Public Cloud Migration Impact"
+    },
+    {
+      "id": 16,
+      "name": "itOwner",
+      "type": "TEXT",
+      "label": "IT Owner Email"
+    },
+    {
+      "id": 17,
+      "name": "businessOwner",
+      "type": "TEXT",
+      "label": "Business Owner Email"
+    },
+    {
+      "id": 18,
+      "name": "assignee",
+      "type": "TEXT",
+      "label": "Assignee"
+    },
+    {
+      "id": 19,
+      "name": "week",
+      "type": "TEXT",
+      "label": "Week"
+    },
+    {
+      "id": 20,
+      "name": "feedback",
+      "type": "TEXT",
+      "label": "Feedback and Comments"
+    },
+    {
+      "id": 21,
+      "name": "vendorContactName",
+      "type": "TEXT",
+      "label": "Vendor Contact Name"
+    },
+    {
+      "id": 22,
+      "name": "vendorContactEmail",
+      "type": "TEXT",
+      "label": "Vendor Contact Email"
+    },
+    {
+      "id": 23,
+      "name": "notificationSent",
+      "type": "TEXT",
+      "label": "Notification Sent"
+    },
+    {
+      "id": 24,
+      "name": "notificationDate",
+      "type": "DATE",
+      "label": "Notification Date",
+      "precision": "DAY"
+    },
+    {
+      "id": 25,
+      "name": "vendorAcknowledged",
+      "type": "TEXT",
+      "label": "Vendor Acknowledged"
+    },
+    {
+      "id": 26,
+      "name": "testEndpointShared",
+      "type": "TEXT",
+      "label": "TEST Endpoint Shared"
+    },
+    {
+      "id": 27,
+      "name": "prodEndpointShared",
+      "type": "TEXT",
+      "label": "Prod Endpoint Shared"
+    },
+    {
+      "id": 28,
+      "name": "ipWhitelistingRequired",
+      "type": "TEXT",
+      "label": "IP Whitelisting Required"
+    },
+    {
+      "id": 29,
+      "name": "testIpWhitelistStatus",
+      "type": "TEXT",
+      "label": "Test IP Whitelisting Status"
+    },
+    {
+      "id": 30,
+      "name": "prodIpWhitelistStatus",
+      "type": "TEXT",
+      "label": "Prod IP Whitelisting Status"
+    },
+    {
+      "id": 31,
+      "name": "testScheduledDate",
+      "type": "DATE",
+      "label": "Test Scheduled Date",
+      "precision": "DAY"
+    },
+    {
+      "id": 32,
+      "name": "testingStatus",
+      "type": "TEXT",
+      "label": "Testing Status"
+    },
+    {
+      "id": 33,
+      "name": "overallCommStatus",
+      "type": "TEXT",
+      "label": "Overall Communication Status"
+    },
+    {
+      "id": 34,
+      "name": "overallTestingStatus",
+      "type": "TEXT",
+      "label": "Overall Testing Status"
+    }
+  ]
+}

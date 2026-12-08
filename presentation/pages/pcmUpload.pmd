@@ -1,0 +1,51 @@
+{
+  "id": "pcmUpload",
+  "securityDomains": ["ManagePcmTracker"],
+  "presentation": {
+    "pageType": "edit",
+    "title": {
+      "type": "title",
+      "label": "Upload PCM Tracker CSV"
+    },
+    "body": {
+      "type": "section",
+      "id": "pcmUploadBody",
+      "children": [
+        {
+          "type": "fileUploader",
+          "id": "csvUploader",
+          "label": "PCM Tracker CSV",
+          "fileTypes": "csv",
+          "singular": true,
+          "required": true,
+          "valueOutBinding": "pcmUploads:pcmUploads"
+        },
+        {
+          "type": "richText",
+          "id": "uploadHelp",
+          "enabled": false,
+          "value": "Select a CSV and click OK. The file is saved, then the ingest orchestration loads its rows into the PCM Integration Tracker dashboard."
+        }
+      ]
+    }
+  },
+  "outboundData": {
+    "outboundEndPoints": [
+      {
+        "name": "pcmUploads",
+        "baseUrlType": "app",
+        "url": "pcmUploads",
+        "authType": "sso",
+        "httpMethod": "POST"
+      },
+      {
+        "name": "ingestPcmCsv",
+        "baseUrlType": "pcm-orchestrate",
+        "url": "ingestPcmCsv/launch",
+        "authType": "sso",
+        "httpMethod": "POST",
+        "onSend": "<% { 'uploadId': csvUploader.children[0].value } %>"
+      }
+    ]
+  }
+}

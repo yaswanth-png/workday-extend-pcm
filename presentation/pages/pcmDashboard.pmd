@@ -1,95 +1,72 @@
 {
   "id": "pcmDashboard",
-  "securityDomains": [],
+  "securityDomains": [
+    "ManagePcmTracker"
+  ],
   "endPoints": [
     {
-      "name": "parsePcmCsv",
-      "baseUrlType": "pcm-orchestrate",
-      "url": "parsePcmCsv/launch",
-      "authType": "sso",
-      "httpMethod": "POST",
-      "deferred": true,
-      "onSend": "<% { 'mediaId': pageVariables.uploadedFile.id } %>"
+      "name": "pcmRowsEndpoint",
+      "baseUrlType": "app",
+      "url": "pcmRows",
+      "authType": "sso"
     }
   ],
-  "onLoad": "<% pageVariables.uploadedFile = null; pageVariables.pcmRows = []; %>",
   "presentation": {
-    "pageType": "edit",
     "title": {
       "type": "title",
       "label": "PCM Integration Tracker"
     },
     "body": {
       "type": "section",
-      "id": "pcmBody",
+      "id": "pcmDashboardBody",
       "children": [
         {
-          "type": "fileUploader",
-          "id": "csvUploader",
-          "label": "PCM Tracker CSV",
-          "fileTypes": "csv",
-          "singular": true,
-          "onFileAdd": "<% pageVariables.uploadedFile = event.row; %>",
-          "onFileRemove": "<% pageVariables.uploadedFile = null; %>"
-        },
-        {
-          "type": "pageActionButton",
-          "id": "loadCsvButton",
-          "label": "Load CSV",
-          "onClick": "<%
-            if (empty pageVariables.uploadedFile) {
-              csvUploader.setError('Upload a CSV file first.');
-            } else {
-              csvUploader.clearError();
-              var response = parsePcmCsv.invoke();
-              pageVariables.pcmRows = response.rows;
-              pcmGrid.setRows(response.rows);
-            }
-          %>"
+          "type": "richText",
+          "id": "dataNotice",
+          "enabled": false,
+          "value": "Rows appear here after the ingest orchestration has processed an upload. Reload this page to see newly ingested data."
         },
         {
           "type": "grid",
           "id": "pcmGrid",
           "label": "PCM Integrations",
-          "rows": "<% pageVariables.pcmRows %>",
+          "rows": "<% pcmRowsEndpoint.data %>",
           "rowVariableName": "pcmRow",
-          "doNotAdd": true,
-          "doNotRemove": true,
           "columns": [
-            { "type": "column", "columnId":"rowNum", "label": "#", "sortableAndFilterable": true, "cellTemplate": { "type": "text", "id": "rowNumCell", "value": "<% pcmRow.rowNum %>" } },
-            { "type": "column", "columnId":"module", "label": "Module", "sortableAndFilterable": true, "cellTemplate": { "type": "text", "id": "moduleCell", "value": "<% pcmRow.module %>" } },
-            { "type": "column", "columnId":"functionalArea", "label": "Functional Area", "sortableAndFilterable": true, "cellTemplate": { "type": "text", "id": "functionalAreaCell", "value": "<% pcmRow.functionalArea %>" } },
-            { "type": "column", "columnId":"integration", "label": "Integration", "sortableAndFilterable": true, "cellTemplate": { "type": "text", "id": "integrationCell", "value": "<% pcmRow.integration %>" } },
-            { "type": "column", "columnId":"isu", "label": "ISU", "sortableAndFilterable": true, "cellTemplate": { "type": "text", "id": "isuCell", "value": "<% pcmRow.isu %>" } },
-            { "type": "column", "columnId":"vendor", "label": "Vendor", "sortableAndFilterable": true, "cellTemplate": { "type": "text", "id": "vendorCell", "value": "<% pcmRow.vendor %>" } },
-            { "type": "column", "columnId":"integrationTemplate", "label": "Integration Template", "sortableAndFilterable": true, "cellTemplate": { "type": "text", "id": "integrationTemplateCell", "value": "<% pcmRow.integrationTemplate %>" } },
-            { "type": "column", "columnId":"active", "label": "Active", "sortableAndFilterable": true, "cellTemplate": { "type": "text", "id": "activeCell", "value": "<% pcmRow.active %>" } },
-            { "type": "column", "columnId":"inbound", "label": "Inbound", "sortableAndFilterable": true, "cellTemplate": { "type": "text", "id": "inboundCell", "value": "<% pcmRow.inbound %>" } },
-            { "type": "column", "columnId":"outbound", "label": "Outbound", "sortableAndFilterable": true, "cellTemplate": { "type": "text", "id": "outboundCell", "value": "<% pcmRow.outbound %>" } },
-            { "type": "column", "columnId":"transmissionMethod", "label": "Transmission Method", "sortableAndFilterable": true, "cellTemplate": { "type": "text", "id": "transmissionMethodCell", "value": "<% pcmRow.transmissionMethod %>" } },
-            { "type": "column", "columnId":"apiType", "label": "API (External / Internal)", "sortableAndFilterable": true, "cellTemplate": { "type": "text", "id": "apiTypeCell", "value": "<% pcmRow.apiType %>" } },
-            { "type": "column", "columnId":"apiAuthentication", "label": "API Authentication", "sortableAndFilterable": true, "cellTemplate": { "type": "text", "id": "apiAuthenticationCell", "value": "<% pcmRow.apiAuthentication %>" } },
-            { "type": "column", "columnId":"sftpType", "label": "SFTP (External / Internal)", "sortableAndFilterable": true, "cellTemplate": { "type": "text", "id": "sftpTypeCell", "value": "<% pcmRow.sftpType %>" } },
-            { "type": "column", "columnId":"pcmImpact", "label": "Public Cloud Migration Impact", "sortableAndFilterable": true, "cellTemplate": { "type": "text", "id": "pcmImpactCell", "value": "<% pcmRow.pcmImpact %>" } },
-            { "type": "column", "columnId":"itOwnerEmail", "label": "IT Owner / Email", "sortableAndFilterable": true, "cellTemplate": { "type": "text", "id": "itOwnerEmailCell", "value": "<% pcmRow.itOwnerEmail %>" } },
-            { "type": "column", "columnId":"businessOwnerEmail", "label": "Business Owner / Email", "sortableAndFilterable": true, "cellTemplate": { "type": "text", "id": "businessOwnerEmailCell", "value": "<% pcmRow.businessOwnerEmail %>" } },
-            { "type": "column", "columnId":"assignee", "label": "Assignee", "sortableAndFilterable": true, "cellTemplate": { "type": "text", "id": "assigneeCell", "value": "<% pcmRow.assignee %>" } },
-            { "type": "column", "columnId":"week", "label": "Week", "sortableAndFilterable": true, "cellTemplate": { "type": "text", "id": "weekCell", "value": "<% pcmRow.week %>" } },
-            { "type": "column", "columnId":"feedbackComments", "label": "Feedback/Comments", "sortableAndFilterable": true, "cellTemplate": { "type": "text", "id": "feedbackCommentsCell", "value": "<% pcmRow.feedbackComments %>" } },
-            { "type": "column", "columnId":"vendorContactName", "label": "Vendor Contact Name", "sortableAndFilterable": true, "cellTemplate": { "type": "text", "id": "vendorContactNameCell", "value": "<% pcmRow.vendorContactName %>" } },
-            { "type": "column", "columnId":"vendorContactEmail", "label": "Vendor Contact Email", "sortableAndFilterable": true, "cellTemplate": { "type": "text", "id": "vendorContactEmailCell", "value": "<% pcmRow.vendorContactEmail %>" } },
-            { "type": "column", "columnId":"notificationSent", "label": "Notification Sent", "sortableAndFilterable": true, "cellTemplate": { "type": "text", "id": "notificationSentCell", "value": "<% pcmRow.notificationSent %>" } },
-            { "type": "column", "columnId":"notificationDate", "label": "Notification Date", "sortableAndFilterable": true, "cellTemplate": { "type": "date", "id": "notificationDateCell", "value": "<% pcmRow.notificationDate %>" } },
-            { "type": "column", "columnId":"vendorAcknowledged", "label": "Vendor Acknowledged", "sortableAndFilterable": true, "cellTemplate": { "type": "text", "id": "vendorAcknowledgedCell", "value": "<% pcmRow.vendorAcknowledged %>" } },
-            { "type": "column", "columnId":"testEndpointShared", "label": "TEST Endpoint Shared", "sortableAndFilterable": true, "cellTemplate": { "type": "text", "id": "testEndpointSharedCell", "value": "<% pcmRow.testEndpointShared %>" } },
-            { "type": "column", "columnId":"prodEndpointShared", "label": "Prod Endpoint Shared", "sortableAndFilterable": true, "cellTemplate": { "type": "text", "id": "prodEndpointSharedCell", "value": "<% pcmRow.prodEndpointShared %>" } },
-            { "type": "column", "columnId":"ipWhitelistingRequired", "label": "IP Whitelisting Required", "sortableAndFilterable": true, "cellTemplate": { "type": "text", "id": "ipWhitelistingRequiredCell", "value": "<% pcmRow.ipWhitelistingRequired %>" } },
-            { "type": "column", "columnId":"testIpWhitelistStatus", "label": "Test IP Whitelisting Status", "sortableAndFilterable": true, "cellTemplate": { "type": "text", "id": "testIpWhitelistStatusCell", "value": "<% pcmRow.testIpWhitelistStatus %>" } },
-            { "type": "column", "columnId":"prodIpWhitelistStatus", "label": "Prod IP Whitelisting Status", "sortableAndFilterable": true, "cellTemplate": { "type": "text", "id": "prodIpWhitelistStatusCell", "value": "<% pcmRow.prodIpWhitelistStatus %>" } },
-            { "type": "column", "columnId":"testScheduledDate", "label": "Test Scheduled Date", "sortableAndFilterable": true, "cellTemplate": { "type": "date", "id": "testScheduledDateCell", "value": "<% pcmRow.testScheduledDate %>" } },
-            { "type": "column", "columnId":"testingStatus", "label": "Testing Status", "sortableAndFilterable": true, "cellTemplate": { "type": "text", "id": "testingStatusCell", "value": "<% pcmRow.testingStatus %>" } },
-            { "type": "column", "columnId":"overallCommStatus", "label": "Overall Communication Status", "sortableAndFilterable": true, "cellTemplate": { "type": "text", "id": "overallCommStatusCell", "value": "<% pcmRow.overallCommStatus %>" } },
-            { "type": "column", "columnId":"overallTestingStatus", "label": "Overall Testing Status", "sortableAndFilterable": true, "cellTemplate": { "type": "text", "id": "overallTestingStatusCell", "value": "<% pcmRow.overallTestingStatus %>" } }
+            { "type": "column", "columnId": "rowNum", "label": "#", "sortableAndFilterable": true, "cellTemplate": { "type": "text", "id": "rowNumCell", "value": "<% pcmRow.rowNum %>" } },
+            { "type": "column", "columnId": "module", "label": "Module", "sortableAndFilterable": true, "cellTemplate": { "type": "text", "id": "moduleCell", "value": "<% pcmRow.module %>" } },
+            { "type": "column", "columnId": "functionalArea", "label": "Functional Area", "sortableAndFilterable": true, "cellTemplate": { "type": "text", "id": "functionalAreaCell", "value": "<% pcmRow.functionalArea %>" } },
+            { "type": "column", "columnId": "integration", "label": "Integration", "sortableAndFilterable": true, "cellTemplate": { "type": "text", "id": "integrationCell", "value": "<% pcmRow.integration %>" } },
+            { "type": "column", "columnId": "isu", "label": "ISU", "sortableAndFilterable": true, "cellTemplate": { "type": "text", "id": "isuCell", "value": "<% pcmRow.isu %>" } },
+            { "type": "column", "columnId": "vendor", "label": "Vendor", "sortableAndFilterable": true, "cellTemplate": { "type": "text", "id": "vendorCell", "value": "<% pcmRow.vendor %>" } },
+            { "type": "column", "columnId": "integrationTemplate", "label": "Integration Template", "sortableAndFilterable": true, "cellTemplate": { "type": "text", "id": "integrationTemplateCell", "value": "<% pcmRow.integrationTemplate %>" } },
+            { "type": "column", "columnId": "active", "label": "Active", "sortableAndFilterable": true, "cellTemplate": { "type": "checkBox", "id": "activeCell", "value": "<% pcmRow.active %>" } },
+            { "type": "column", "columnId": "inbound", "label": "Inbound", "sortableAndFilterable": true, "cellTemplate": { "type": "checkBox", "id": "inboundCell", "value": "<% pcmRow.inbound %>" } },
+            { "type": "column", "columnId": "outbound", "label": "Outbound", "sortableAndFilterable": true, "cellTemplate": { "type": "checkBox", "id": "outboundCell", "value": "<% pcmRow.outbound %>" } },
+            { "type": "column", "columnId": "transmissionMethod", "label": "Transmission Method", "sortableAndFilterable": true, "cellTemplate": { "type": "text", "id": "transmissionMethodCell", "value": "<% pcmRow.transmissionMethod %>" } },
+            { "type": "column", "columnId": "apiType", "label": "API (External / Internal)", "sortableAndFilterable": true, "cellTemplate": { "type": "text", "id": "apiTypeCell", "value": "<% pcmRow.apiType %>" } },
+            { "type": "column", "columnId": "apiAuth", "label": "API Authentication", "sortableAndFilterable": true, "cellTemplate": { "type": "text", "id": "apiAuthCell", "value": "<% pcmRow.apiAuth %>" } },
+            { "type": "column", "columnId": "sftpType", "label": "SFTP (External / Internal)", "sortableAndFilterable": true, "cellTemplate": { "type": "text", "id": "sftpTypeCell", "value": "<% pcmRow.sftpType %>" } },
+            { "type": "column", "columnId": "pcmImpact", "label": "Public Cloud Migration Impact", "sortableAndFilterable": true, "cellTemplate": { "type": "text", "id": "pcmImpactCell", "value": "<% pcmRow.pcmImpact %>" } },
+            { "type": "column", "columnId": "itOwner", "label": "IT Owner / Email", "sortableAndFilterable": true, "cellTemplate": { "type": "text", "id": "itOwnerCell", "value": "<% pcmRow.itOwner %>" } },
+            { "type": "column", "columnId": "businessOwner", "label": "Business Owner / Email", "sortableAndFilterable": true, "cellTemplate": { "type": "text", "id": "businessOwnerCell", "value": "<% pcmRow.businessOwner %>" } },
+            { "type": "column", "columnId": "assignee", "label": "Assignee", "sortableAndFilterable": true, "cellTemplate": { "type": "text", "id": "assigneeCell", "value": "<% pcmRow.assignee %>" } },
+            { "type": "column", "columnId": "week", "label": "Week", "sortableAndFilterable": true, "cellTemplate": { "type": "text", "id": "weekCell", "value": "<% pcmRow.week %>" } },
+            { "type": "column", "columnId": "feedback", "label": "Feedback/Comments", "sortableAndFilterable": true, "cellTemplate": { "type": "text", "id": "feedbackCell", "value": "<% pcmRow.feedback %>" } },
+            { "type": "column", "columnId": "vendorContactName", "label": "Vendor Contact Name", "sortableAndFilterable": true, "cellTemplate": { "type": "text", "id": "vendorContactNameCell", "value": "<% pcmRow.vendorContactName %>" } },
+            { "type": "column", "columnId": "vendorContactEmail", "label": "Vendor Contact Email", "sortableAndFilterable": true, "cellTemplate": { "type": "text", "id": "vendorContactEmailCell", "value": "<% pcmRow.vendorContactEmail %>" } },
+            { "type": "column", "columnId": "notificationSent", "label": "Notification Sent", "sortableAndFilterable": true, "cellTemplate": { "type": "text", "id": "notificationSentCell", "value": "<% pcmRow.notificationSent %>" } },
+            { "type": "column", "columnId": "notificationDate", "label": "Notification Date", "sortableAndFilterable": true, "cellTemplate": { "type": "date", "id": "notificationDateCell", "value": "<% pcmRow.notificationDate %>" } },
+            { "type": "column", "columnId": "vendorAcknowledged", "label": "Vendor Acknowledged", "sortableAndFilterable": true, "cellTemplate": { "type": "text", "id": "vendorAcknowledgedCell", "value": "<% pcmRow.vendorAcknowledged %>" } },
+            { "type": "column", "columnId": "testEndpointShared", "label": "TEST Endpoint Shared", "sortableAndFilterable": true, "cellTemplate": { "type": "text", "id": "testEndpointSharedCell", "value": "<% pcmRow.testEndpointShared %>" } },
+            { "type": "column", "columnId": "prodEndpointShared", "label": "Prod Endpoint Shared", "sortableAndFilterable": true, "cellTemplate": { "type": "text", "id": "prodEndpointSharedCell", "value": "<% pcmRow.prodEndpointShared %>" } },
+            { "type": "column", "columnId": "ipWhitelistingRequired", "label": "IP Whitelisting Required", "sortableAndFilterable": true, "cellTemplate": { "type": "text", "id": "ipWhitelistingRequiredCell", "value": "<% pcmRow.ipWhitelistingRequired %>" } },
+            { "type": "column", "columnId": "testIpWhitelistStatus", "label": "Test IP Whitelisting Status", "sortableAndFilterable": true, "cellTemplate": { "type": "text", "id": "testIpWhitelistStatusCell", "value": "<% pcmRow.testIpWhitelistStatus %>" } },
+            { "type": "column", "columnId": "prodIpWhitelistStatus", "label": "Prod IP Whitelisting Status", "sortableAndFilterable": true, "cellTemplate": { "type": "text", "id": "prodIpWhitelistStatusCell", "value": "<% pcmRow.prodIpWhitelistStatus %>" } },
+            { "type": "column", "columnId": "testScheduledDate", "label": "Test Scheduled Date", "sortableAndFilterable": true, "cellTemplate": { "type": "date", "id": "testScheduledDateCell", "value": "<% pcmRow.testScheduledDate %>" } },
+            { "type": "column", "columnId": "testingStatus", "label": "Testing Status", "sortableAndFilterable": true, "cellTemplate": { "type": "text", "id": "testingStatusCell", "value": "<% pcmRow.testingStatus %>" } },
+            { "type": "column", "columnId": "overallCommStatus", "label": "Overall Communication Status", "sortableAndFilterable": true, "cellTemplate": { "type": "text", "id": "overallCommStatusCell", "value": "<% pcmRow.overallCommStatus %>" } },
+            { "type": "column", "columnId": "overallTestingStatus", "label": "Overall Testing Status", "sortableAndFilterable": true, "cellTemplate": { "type": "text", "id": "overallTestingStatusCell", "value": "<% pcmRow.overallTestingStatus %>" } }
           ]
         }
       ]
