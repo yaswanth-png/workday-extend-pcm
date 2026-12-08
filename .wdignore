@@ -1,0 +1,8 @@
+# Repo-only files: keep them out of `wdcli app upload` (gitignore syntax, see `wdcli app upload --help`).
+README.md
+TODO.md
+.gitignore
+fixtures/
+tests/
+orchestration-scripts/
+*.log

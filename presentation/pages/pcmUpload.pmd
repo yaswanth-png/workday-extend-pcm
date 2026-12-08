@@ -18,7 +18,8 @@
           "fileTypes": "csv",
           "singular": true,
           "required": true,
-          "valueOutBinding": "pcmUploads:pcmUploads"
+          "_comment": "valueOutBinding format is <endpointName>:<partName> (bundled docs: <outboundEndpointName>:<formDataName>); part name 'file' is NOT IN BUNDLED DOCS",
+          "valueOutBinding": "pcmUploads:file"
         },
         {
           "type": "richText",
@@ -44,6 +45,7 @@
         "url": "ingestPcmCsv/launch",
         "authType": "sso",
         "httpMethod": "POST",
+        "_comment": "children[0].value is NOT IN BUNDLED DOCS; if uploadId arrives empty see 'If uploadId arrives empty' in orchestration-scripts/ingestPcmCsv.js",
         "onSend": "<% { 'uploadId': csvUploader.children[0].value } %>"
       }
     ]
