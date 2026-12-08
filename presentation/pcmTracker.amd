@@ -1,0 +1,19 @@
+{
+  "applicationId": "pcmIntegrationTracker_ypsnds",
+  "appProperties": [],
+  "dataProviders": [
+    {
+      "key": "pcm-orchestrate",
+      "value": "<% apiGatewayEndpoint + '/orchestrate/v1/apps/pcmIntegrationTracker_ypsnds/orchestrations/' %>"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "pcmDashboard",
+      "routingPattern": "/",
+      "page": {
+        "id": "pcmDashboard"
+      }
+    }
+  ]
+}

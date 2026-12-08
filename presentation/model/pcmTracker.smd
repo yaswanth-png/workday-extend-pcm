@@ -1,19 +1,14 @@
 {
+  "languages": [
+  { "code": "en-US", "description": "English (US)" }
+],
+"siteId": "pcmTrackerSite",
   "id": "pcmTracker",
   "name": "PCM Integration Tracker",
   "applicationId": "pcmIntegrationTracker_ypsnds",
-  "pages": [
-    {
-      "id": "pcmDashboard",
-      "file": "pcmDashboard.pmd"
-    }
-  ],
-  "routes": [
-    {
-      "id": "pcmDashboard",
-      "pageId": "pcmDashboard",
-      "path": "/pcmDashboard",
-      "entryPoint": true
-    }
+  "siteAuth": {
+  "authTypes": [
+    { "id": "sso", "scheme": "SSO" }
   ]
+}
 }
