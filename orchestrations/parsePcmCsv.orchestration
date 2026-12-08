@@ -1,0 +1,36 @@
+{
+  "id": "parsePcmCsv",
+  "name": "Parse PCM CSV",
+  "description": "Reads an uploaded CSV by media id and returns grid rows for pcmDashboard.",
+  "trigger": {
+    "type": "rest",
+    "httpMethod": "POST",
+    "path": "/parsePcmCsv"
+  },
+  "request": {
+    "contentType": "application/json",
+    "schema": {
+      "type": "object",
+      "required": [
+        "mediaId"
+      ],
+      "properties": {
+        "mediaId": {
+          "type": "string"
+        }
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "parseCsv",
+      "type": "script",
+      "language": "javascript",
+      "script": "var HEADER_MAP = {\n  \"#\": \"rowNum\",\n  \"module\": \"module\",\n  \"functional area\": \"functionalArea\",\n  \"integration\": \"integration\",\n  \"isu\": \"isu\",\n  \"vendor\": \"vendor\",\n  \"integration template\": \"integrationTemplate\",\n  \"active\": \"active\",\n  \"inbound\": \"inbound\",\n  \"outbound\": \"outbound\",\n  \"transmission method\": \"transmissionMethod\",\n  \"api (external / internal)\": \"apiType\",\n  \"api authentication\": \"apiAuthentication\",\n  \"sftp (external / internal)\": \"sftpType\",\n  \"public cloud migration impact\": \"pcmImpact\",\n  \"it owner / email\": \"itOwnerEmail\",\n  \"business owner / email\": \"businessOwnerEmail\",\n  \"assignee\": \"assignee\",\n  \"week\": \"week\",\n  \"feedback / comments\": \"feedbackComments\",\n  \"vendor contact name\": \"vendorContactName\",\n  \"vendor contact email\": \"vendorContactEmail\",\n  \"notification sent\": \"notificationSent\",\n  \"notification date\": \"notificationDate\",\n  \"vendor acknowledged\": \"vendorAcknowledged\",\n  \"test endpoint shared\": \"testEndpointShared\",\n  \"prod endpoint shared\": \"prodEndpointShared\",\n  \"ip whitelisting required\": \"ipWhitelistingRequired\",\n  \"test ip whitelisting status\": \"testIpWhitelistStatus\",\n  \"prod ip whitelisting status\": \"prodIpWhitelistStatus\",\n  \"test scheduled date\": \"testScheduledDate\",\n  \"testing status\": \"testingStatus\",\n  \"overall communication status\": \"overallCommStatus\",\n  \"overall testing status\": \"overallTestingStatus\"\n};\nvar DATE_COLUMNS = { notificationDate: true, testScheduledDate: true };\n\nfunction normalizeHeader(h) {\n  return String(h).replace(/^﻿/, \"\").replace(/\\s+/g, \" \").replace(/\\s*\\/\\s*/g, \" / \")\n    .trim().toLowerCase();\n}\n\nfunction parseCsv(text) {\n  var records = [], row = [], field = \"\", inQuotes = false, i = 0, n = text.length;\n  while (i < n) {\n    var c = text.charAt(i);\n    if (inQuotes) {\n      if (c === '\"') {\n        if (text.charAt(i + 1) === '\"') { field += '\"'; i += 2; continue; }\n        inQuotes = false; i++; continue;\n      }\n      field += c; i++; continue;\n    }\n    if (c === '\"') { inQuotes = true; i++; continue; }\n    if (c === \",\") { row.push(field); field = \"\"; i++; continue; }\n    if (c === \"\\r\" || c === \"\\n\") {\n      row.push(field); field = \"\";\n      records.push(row); row = [];\n      if (c === \"\\r\" && text.charAt(i + 1) === \"\\n\") { i++; }\n      i++; continue;\n    }\n    field += c; i++;\n  }\n  if (field !== \"\" || row.length > 0) { row.push(field); records.push(row); }\n  return records;\n}\n\nfunction toIsoDate(v) {\n  var s = String(v).trim();\n  if (s === \"\") { return null; }\n  var m = s.match(/^(\\d{4})-(\\d{1,2})-(\\d{1,2})/);\n  if (m) { return m[1] + \"-\" + pad(m[2]) + \"-\" + pad(m[3]); }\n  m = s.match(/^(\\d{1,2})\\/(\\d{1,2})\\/(\\d{2,4})$/);\n  if (m) {\n    var y = m[3].length === 2 ? \"20\" + m[3] : m[3];\n    return y + \"-\" + pad(m[1]) + \"-\" + pad(m[2]);\n  }\n  return null;\n}\nfunction pad(x) { x = String(x); return x.length < 2 ? \"0\" + x : x; }\n\nfunction buildRows(text) {\n  var records = parseCsv(text);\n  if (records.length === 0) { return { rows: [] }; }\n  var header = records[0];\n  var ids = [];\n  for (var h = 0; h < header.length; h++) {\n    ids.push(HEADER_MAP[normalizeHeader(header[h])] || null);\n  }\n  var rows = [];\n  for (var r = 1; r < records.length; r++) {\n    var rec = records[r];\n    var blank = true;\n    for (var b = 0; b < rec.length; b++) { if (String(rec[b]).trim() !== \"\") { blank = false; break; } }\n    if (blank) { continue; }\n    var obj = {};\n    for (var k in HEADER_MAP) { obj[HEADER_MAP[k]] = DATE_COLUMNS[HEADER_MAP[k]] ? null : \"\"; }\n    for (var c = 0; c < ids.length; c++) {\n      if (!ids[c]) { continue; }\n      var val = c < rec.length ? rec[c] : \"\";\n      obj[ids[c]] = DATE_COLUMNS[ids[c]] ? toIsoDate(val) : String(val).trim();\n    }\n    rows.push(obj);\n  }\n  return { rows: rows };\n}\n\nvar mediaId = props.request.body.mediaId;\nif (!mediaId) { throw new Error(\"mediaId is required\"); }\nvar csvText = wd.getMediaContent(mediaId);\nreturn buildRows(csvText);\n"
+    }
+  ],
+  "response": {
+    "contentType": "application/json",
+    "body": "<% steps.parseCsv.output %>"
+  }
+}
